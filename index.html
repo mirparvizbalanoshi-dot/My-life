@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>My Life</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#f5f0e5;font-family:Tahoma,Arial,sans-serif}
+header{padding:27px 20px 20px;background:linear-gradient(140deg,#252019,#101010)}
+.brand{font-family:Georgia,serif;font-size:32px;color:#d9b66d;letter-spacing:2px}
+.subtitle{color:#aaa;font-size:12px;margin-top:8px}
+.date{margin-top:22px;color:#ddd;font-size:13px}
+.container{padding:20px;max-width:900px;margin:auto}
+h2{font-size:17px;font-weight:500;margin:5px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{height:145px;border:1px solid #55462c;border-radius:17px;position:relative;overflow:hidden;background:linear-gradient(145deg,#393127,#171411);display:flex;align-items:end;padding:15px;cursor:pointer}
+.card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080808e8,transparent 85%)}
+.card span{position:relative;font-size:14px;color:#f3dfb2}
+.icon{position:absolute;top:17px;right:17px;font-size:30px;opacity:.85}
+button{background:#c9a45f;color:#17120a;border:0;border-radius:10px;padding:12px 18px;font-size:14px;font-weight:bold}
+footer{text-align:center;color:#777;padding:30px;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">MY LIFE</div>
+<div class="subtitle">Your Life • Your Story • Your Journey</div>
+<div class="date" id="date"></div>
+</header>
+<main class="container">
+<h2>دنیای شخصی من</h2>
+<div class="grid" id="grid"></div>
+</main>
+<footer>MY LIFE — PERSONAL LIFE MANAGEMENT</footer>
+<script>
+const categories=[
+["حساب و کتاب","💰"],["ورزش و تناسب اندام","🏋️"],["سلامتی و بهداشت","🌿"],
+["کتابخانه","📚"],["شغل و کسب‌وکار","💼"],["مهارت‌آموزی","🎓"],
+["زبان‌آموزی","🌍"],["فن بیان و صدا","🎙️"],["آواز و موسیقی","🎵"],
+["سفر و گردشگری","✈️"],["مذهبی و معنوی","🕌"],["خودسازی","🌱"],
+["خانواده","🏡"],["دوستان و روابط","🤝"],["ایده‌ها و خلاقیت","💡"],
+["خاطرات","📷"],["فیلم و مستند","🎬"],["تکنولوژی و هوش مصنوعی","🤖"],
+["تقویم و مناسبت‌ها","📅"],["یادآورها","⏰"]
+];
+const grid=document.getElementById("grid");
+categories.forEach(([name,icon])=>{
+const card=document.createElement("div");
+card.className="card";
+card.innerHTML=`<div class="icon">${icon}</div><span>${name}</span>`;
+card.onclick=()=>alert("بخش "+name+" به‌زودی فعال می‌شود.");
+grid.appendChild(card);
+});
+document.getElementById("date").textContent=new Intl.DateTimeFormat("fa-IR",{dateStyle:"full"}).format(new Date());
+</script>
+</body>
+</html>
