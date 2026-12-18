@@ -1,57 +1,115 @@
-<!DOCTYPE html><html lang="fa" dir="rtl">
+<!doctype html>
+<html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101010">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11100e">
 <title>My Life</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101010;color:#f5f0e5;font-family:Tahoma,Arial,sans-serif}
-header{padding:27px 20px 20px;background:linear-gradient(140deg,#252019,#101010)}
-.brand{font-family:Georgia,serif;font-size:32px;color:#d9b66d;letter-spacing:2px}
-.subtitle{color:#aaa;font-size:12px;margin-top:8px}
-.date{margin-top:22px;color:#ddd;font-size:13px}
-.container{padding:20px;max-width:900px;margin:auto}
-h2{font-size:17px;font-weight:500;margin:5px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.card{height:145px;border:1px solid #55462c;border-radius:17px;position:relative;overflow:hidden;background:linear-gradient(145deg,#393127,#171411);display:flex;align-items:end;padding:15px;cursor:pointer}
-.card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080808e8,transparent 85%)}
-.card span{position:relative;font-size:14px;color:#f3dfb2}
-.icon{position:absolute;top:17px;right:17px;font-size:30px;opacity:.85}
-button{background:#c9a45f;color:#17120a;border:0;border-radius:10px;padding:12px 18px;font-size:14px;font-weight:bold}
-footer{text-align:center;color:#777;padding:30px;font-size:11px}
+:root{--bg:#11100e;--panel:#1b1915;--panel2:#242018;--gold:#d8b56e;--gold2:#a98649;--text:#f4efe4;--muted:#aaa18f;--line:#4a3c27;--danger:#d87979}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#272116 0,#11100e 48%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.wrap{max-width:980px;margin:auto;padding:18px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px 22px;border-bottom:1px solid var(--line)}
+.brand{font: bold 30px Georgia,serif;letter-spacing:2px;color:var(--gold)}.tag{font-size:11px;color:var(--muted);margin-top:5px}
+.status{font-size:11px;color:#b9a77f;border:1px solid var(--line);border-radius:20px;padding:8px 10px}
+.hero{padding:24px 4px 18px}.hero h1{font-size:21px;margin:0 0 8px;font-weight:500}.hero p{margin:0;color:var(--muted);font-size:12px;line-height:2}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 20px}
+.btn{border:1px solid var(--line);border-radius:11px;padding:10px 13px;background:#211d16;color:var(--gold);font-size:12px}
+.btn.primary{background:linear-gradient(135deg,#e1c17e,#b38a47);color:#17130c;border:0;font-weight:bold}
+.btn.danger{color:var(--danger)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{min-height:138px;position:relative;overflow:hidden;border:1px solid #55462d;border-radius:18px;background:linear-gradient(145deg,#373025,#1b1813);padding:16px;display:flex;flex-direction:column;justify-content:space-between;transition:.18s}
+.card:active{transform:scale(.98)}.card .ico{font-size:29px}.card .name{font-size:14px;color:#f5e5c4}.card .count{font-size:10px;color:#b6a98f}
+.card:after{content:"";position:absolute;width:110px;height:110px;border:1px solid #b8945140;border-radius:50%;left:-42px;top:-42px}
+.section-title{font-size:15px;font-weight:500;margin:20px 2px 13px}
+.panel{background:linear-gradient(145deg,#211e18,#191713);border:1px solid var(--line);border-radius:18px;padding:16px}
+.hidden{display:none!important}
+.overlay{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.dialog{width:min(100%,520px);max-height:90vh;overflow:auto;background:#1a1814;border:1px solid var(--gold2);border-radius:20px;padding:20px;box-shadow:0 25px 80px #000a}
+.dialog h2{font-size:18px;margin:0 0 15px;color:var(--gold)}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}
+input,textarea{width:100%;background:#100f0d;color:var(--text);border:1px solid #51432d;border-radius:10px;padding:12px;outline:none}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.row>*{flex:1}
+.note{padding:13px;border:1px solid #403624;border-radius:12px;margin-top:10px;background:#171510}
+.note h3{font-size:14px;margin:0 0 8px;color:#ead6aa}.note p{font-size:12px;line-height:1.9;white-space:pre-wrap;color:#ddd4c4;margin:0}
+.note small{display:block;color:#968b78;margin-top:9px;font-size:10px;overflow-wrap:anywhere}
+.empty{padding:25px 10px;text-align:center;color:var(--muted);font-size:12px;line-height:2}
+.back{margin:12px 0 18px}
+footer{text-align:center;color:#716957;font-size:10px;padding:28px 0 8px}
+#lock{position:fixed;inset:0;background:radial-gradient(ellipse at top,#332918,#100f0d 65%);z-index:10;display:flex;align-items:center;justify-content:center;padding:20px}
+.lockbox{width:min(100%,420px);text-align:center;background:#1b1915;border:1px solid var(--gold2);border-radius:22px;padding:25px}
+.lockbox .brand{font-size:34px}.lockbox p{font-size:12px;color:var(--muted);line-height:2}
+.hint{font-size:10px;color:#b8a987;line-height:1.9;margin-top:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card{min-height:160px}.wrap{padding-top:28px}}
 </style>
 </head>
 <body>
-<header>
-<div class="brand">MY LIFE</div>
-<div class="subtitle">Your Life • Your Story • Your Journey</div>
-<div class="date" id="date"></div>
-</header>
-<main class="container">
-<h2>دنیای شخصی من</h2>
-<div class="grid" id="grid"></div>
-</main>
-<footer>MY LIFE — PERSONAL LIFE MANAGEMENT</footer>
+<div id="lock">
+ <div class="lockbox">
+  <div class="brand">MY LIFE</div>
+  <p id="lockText">فضای شخصی تو؛ یادداشت‌ها و فایل‌ها به‌صورت رمزگذاری‌شده روی همین دستگاه نگهداری می‌شوند.</p>
+  <label for="pass">رمز اصلی برنامه</label><input id="pass" type="password" autocomplete="current-password" placeholder="حداقل ۸ کاراکتر">
+  <div class="row"><button class="btn primary" id="unlockBtn">ورود</button></div>
+  <div class="hint" id="lockHint">رمز را در جای امنی نگه دار. اگر فراموش شود، بازیابی اطلاعات بدون نسخه پشتیبان ممکن نیست.</div>
+ </div>
+</div>
+<div class="wrap">
+<header><div><div class="brand">MY LIFE</div><div class="tag">YOUR LIFE · YOUR STORY · YOUR JOURNEY</div></div><div class="status">فضای محلی و رمزگذاری‌شده</div></header>
+<section class="hero"><h1 id="pageTitle">داشبورد زندگی من</h1><p id="pageSub">هر بخش از زندگی‌ات را در یک فضای منظم و شخصی مدیریت کن.</p></section>
+<div class="tools" id="homeTools">
+ <button class="btn primary" id="addCat">＋ دسته جدید</button>
+ <button class="btn" id="backupBtn">پشتیبان رمزگذاری‌شده</button>
+ <button class="btn" id="restoreBtn">بازیابی پشتیبان</button>
+ <input id="restoreFile" type="file" accept=".mylife,application/json" class="hidden">
+</div>
+<div id="home"><div class="grid" id="grid"></div></div>
+<div id="detail" class="hidden">
+ <button class="btn back" id="backBtn">→ بازگشت به دسته‌ها</button>
+ <div class="tools"><button class="btn primary" id="addNote">＋ یادداشت / فایل جدید</button><button class="btn" id="editCat">ویرایش دسته</button><button class="btn danger" id="deleteCat">حذف دسته</button></div>
+ <div id="notes"></div>
+</div>
+<footer>MY LIFE · داده‌ها روی همین مرورگر ذخیره می‌شوند؛ پاک‌کردن داده‌های مرورگر می‌تواند آن‌ها را حذف کند.</footer>
+</div>
+<div class="overlay hidden" id="modal"><div class="dialog"><h2 id="modalTitle"></h2><div id="modalBody"></div><div class="row" id="modalActions"></div></div></div>
 <script>
-const categories=[
-["حساب و کتاب","💰"],["ورزش و تناسب اندام","🏋️"],["سلامتی و بهداشت","🌿"],
-["کتابخانه","📚"],["شغل و کسب‌وکار","💼"],["مهارت‌آموزی","🎓"],
-["زبان‌آموزی","🌍"],["فن بیان و صدا","🎙️"],["آواز و موسیقی","🎵"],
-["سفر و گردشگری","✈️"],["مذهبی و معنوی","🕌"],["خودسازی","🌱"],
-["خانواده","🏡"],["دوستان و روابط","🤝"],["ایده‌ها و خلاقیت","💡"],
-["خاطرات","📷"],["فیلم و مستند","🎬"],["تکنولوژی و هوش مصنوعی","🤖"],
-["تقویم و مناسبت‌ها","📅"],["یادآورها","⏰"]
+const DB='mylife_secure_v1', STORE='vault';
+let db, key, state={categories:[]}, activeId=null;
+const defaults=[
+['حساب و کتاب','💰'],['ورزش و تناسب اندام','🏋️'],['سلامتی و بهداشت','🌿'],['کتابخانه','📚'],
+['شغل و کسب‌وکار','💼'],['مهارت‌آموزی','🎓'],['زبان‌آموزی','🌍'],['فن بیان و صدا','🎙️'],
+['آواز و موسیقی','🎵'],['سفر و گردشگری','✈️'],['مذهبی و معنوی','🕌'],['خودسازی','🌱'],
+['خانواده','🏡'],['دوستان و روابط','🤝'],['ایده‌ها و خلاقیت','💡'],['خاطرات','📷'],
+['فیلم و مستند','🎬'],['تکنولوژی و هوش مصنوعی','🤖'],['تقویم و مناسبت‌ها','📅'],['یادآورها','⏰']
 ];
-const grid=document.getElementById("grid");
-categories.forEach(([name,icon])=>{
-const card=document.createElement("div");
-card.className="card";
-card.innerHTML=`<div class="icon">${icon}</div><span>${name}</span>`;
-card.onclick=()=>alert("بخش "+name+" به‌زودی فعال می‌شود.");
-grid.appendChild(card);
-});
-document.getElementById("date").textContent=new Intl.DateTimeFormat("fa-IR",{dateStyle:"full"}).format(new Date());
+const $=id=>document.getElementById(id);
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)})}
+function tx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE)}
+function get(k){return new Promise((res,rej)=>{let r=tx().get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function put(k,v){return new Promise((res,rej)=>{let r=tx('readwrite').put(v,k);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+function b64(buf){return btoa(String.fromCharCode(...new Uint8Array(buf)))}
+function un64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function derive(pass,salt){const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function encrypt(obj){const iv=crypto.getRandomValues(new Uint8Array(12));const data=new TextEncoder().encode(JSON.stringify(obj));const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data);return {iv:b64(iv),cipher:b64(cipher)}}
+async function decrypt(pack){const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(pack.iv)},key,un64(pack.cipher));return JSON.parse(new TextDecoder().decode(plain))}
+async function save(){await put('vault',await encrypt(state))}
+function uid(){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){ $('grid').innerHTML='';state.categories.forEach(c=>{const el=document.createElement('button');el.className='card';el.innerHTML=`<span class="ico">${esc(c.icon||'✦')}</span><span class="name">${esc(c.name)}</span><span class="count">${(c.items||[]).length} مورد ذخیره‌شده</span>`;el.onclick=()=>openCategory(c.id);$('grid').appendChild(el)});}
+function openCategory(id){activeId=id;const c=state.categories.find(x=>x.id===id);if(!c)return;$('home').classList.add('hidden');$('homeTools').classList.add('hidden');$('detail').classList.remove('hidden');$('pageTitle').textContent=c.name;$('pageSub').textContent='یادداشت‌ها و فایل‌های این دسته در فضای رمزگذاری‌شده نگهداری می‌شوند.';renderNotes()}
+function renderNotes(){const c=state.categories.find(x=>x.id===activeId);$('notes').innerHTML='';if(!c.items.length){$('notes').innerHTML='<div class="panel empty">هنوز محتوایی در این دسته ثبت نکرده‌ای.<br>از دکمه «یادداشت / فایل جدید» استفاده کن.</div>';return}c.items.slice().reverse().forEach(n=>{const el=document.createElement('div');el.className='note';el.innerHTML=`<h3>${esc(n.title||'بدون عنوان')}</h3><p>${esc(n.text||'')}</p>${n.file?`<small>پیوست: ${esc(n.file.name)} · ${Math.round(n.file.size/1024)} KB</small><button class="btn" data-file="${n.id}">دریافت فایل</button>`:''}<div class="row"><button class="btn" data-edit="${n.id}">ویرایش</button><button class="btn danger" data-del="${n.id}">حذف</button></div>`;$('notes').appendChild(el)});$('notes').querySelectorAll('[data-file]').forEach(b=>b.onclick=()=>downloadFile(b.dataset.file));$('notes').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>noteDialog(b.dataset.edit));$('notes').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>deleteNote(b.dataset.del))}
+function showModal(title,body,actions){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalActions').innerHTML='';actions.forEach(a=>{const b=document.createElement('button');b.className='btn '+(a.primary?'primary':'');b.textContent=a.label;b.onclick=a.run;$('modalActions').appendChild(b)});$('modal').classList.remove('hidden')}
+function closeModal(){$('modal').classList.add('hidden')}
+function categoryDialog(existing){const c=existing||{name:'',icon:'✦'};showModal(existing?'ویرایش دسته':'ساخت دسته جدید',`<label>نام دسته</label><input id="catName" maxlength="45" value="${esc(c.name)}" placeholder="مثلاً اهداف و برنامه‌ها"><label>آیکون یا ایموجی</label><input id="catIcon" maxlength="5" value="${esc(c.icon)}" placeholder="✦">`,[{label:'انصراف',run:closeModal},{label:'ذخیره',primary:true,run:async()=>{const name=$('catName').value.trim(),icon=$('catIcon').value.trim()||'✦';if(!name)return alert('نام دسته را وارد کن.');if(existing){existing.name=name;existing.icon=icon}else state.categories.push({id:uid(),name,icon,items:[]});await save();closeModal();render();if(existing)openCategory(existing.id)}}])}
+function noteDialog(noteId){const c=state.categories.find(x=>x.id===activeId),old=noteId?c.items.find(x=>x.id===noteId):{title:'',text:'',file:null};showModal(noteId?'ویرایش محتوا':'محتوای جدید',`<label>عنوان</label><input id="noteTitle" maxlength="100" value="${esc(old.title)}"><label>متن یا توضیحات</label><textarea id="noteText">${esc(old.text)}</textarea><label>پیوست (اختیاری؛ حداکثر ۳ مگابایت)</label><input id="noteFile" type="file"><div class="hint">فایل انتخاب‌شده همراه بقیه اطلاعات رمزگذاری می‌شود. برای فایل‌های بسیار بزرگ از این نسخه استفاده نکن.</div>`,[{label:'انصراف',run:closeModal},{label:'ذخیره',primary:true,run:async()=>{const f=$('noteFile').files[0];if(f&&f.size>3*1024*1024)return alert('حجم فایل باید کمتر از ۳ مگابایت باشد.');let file=old.file;if(f){const data=await new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=j;fr.readAsDataURL(f)});file={name:f.name,type:f.type,size:f.size,data}}const obj={id:old.id||uid(),title:$('noteTitle').value.trim(),text:$('noteText').value,file,updated:new Date().toISOString()};if(noteId)c.items=c.items.map(x=>x.id===noteId?obj:x);else c.items.push(obj);try{await save();closeModal();renderNotes();render()}catch(e){alert('ذخیره انجام نشد؛ ممکن است فضای ذخیره‌سازی کافی نباشد.')}}}])}
+function downloadFile(id){const c=state.categories.find(x=>x.id===activeId),n=c.items.find(x=>x.id===id);if(!n?.file)return;const a=document.createElement('a');a.href=n.file.data;a.download=n.file.name;a.click()}
+async function deleteNote(id){if(!confirm('این مورد حذف شود؟'))return;const c=state.categories.find(x=>x.id===activeId);c.items=c.items.filter(x=>x.id!==id);await save();renderNotes();render()}
+async function start(){try{await openDB();const meta=await get('meta');if(!meta){$('lockText').textContent='برای ساخت فضای شخصی، یک رمز اصلی انتخاب کن. این رمز برای رمزگذاری داده‌ها استفاده می‌شود.';$('unlockBtn').textContent='ساخت فضای امن'}else{$('unlockBtn').textContent='باز کردن برنامه'}}catch(e){$('lockText').textContent='مرورگر اجازه ذخیره‌سازی امن را نداد. لطفاً برنامه را با Chrome باز کن و از حالت ناشناس استفاده نکن.';$('unlockBtn').disabled=true}}
+$('unlockBtn').onclick=async()=>{const pass=$('pass').value;if(pass.length<8)return alert('رمز باید حداقل ۸ کاراکتر باشد.');try{const meta=await get('meta');if(!meta){const salt=crypto.getRandomValues(new Uint8Array(16));key=await derive(pass,salt);state.categories=defaults.map(([name,icon])=>({id:uid(),name,icon,items:[]}));await put('meta',{salt:b64(salt)});await save()}else{key=await derive(pass,un64(meta.salt));const vault=await get('vault');state=await decrypt(vault)}$('lock').classList.add('hidden');render()}catch(e){alert('رمز اشتباه است یا داده‌ها قابل خواندن نیستند.')}}; 
+$('addCat').onclick=()=>categoryDialog();$('addNote').onclick=()=>noteDialog();$('editCat').onclick=()=>categoryDialog(state.categories.find(x=>x.id===activeId));$('deleteCat').onclick=async()=>{if(confirm('این دسته و تمام محتوای آن حذف شود؟')){state.categories=state.categories.filter(x=>x.id!==activeId);await save();activeId=null;$('detail').classList.add('hidden');$('home').classList.remove('hidden');$('homeTools').classList.remove('hidden');$('pageTitle').textContent='داشبورد زندگی من';$('pageSub').textContent='هر بخش از زندگی‌ات را در یک فضای منظم و شخصی مدیریت کن.';render()}};$('backBtn').onclick=()=>{activeId=null;$('detail').classList.add('hidden');$('home').classList.remove('hidden');$('homeTools').classList.remove('hidden');$('pageTitle').textContent='داشبورد زندگی من';$('pageSub').textContent='هر بخش از زندگی‌ات را در یک فضای منظم و شخصی مدیریت کن.';render()};
+$('backupBtn').onclick=async()=>{const vault=await get('vault'),meta=await get('meta');const blob=new Blob([JSON.stringify({format:'MYLIFE_ENCRYPTED_BACKUP_V1',meta,vault})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-life-backup.mylife';a.click();URL.revokeObjectURL(a.href)};
+$('restoreBtn').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const pack=JSON.parse(await f.text());if(pack.format!=='MYLIFE_ENCRYPTED_BACKUP_V1')throw Error();await put('meta',pack.meta);await put('vault',pack.vault);alert('پشتیبان وارد شد. صفحه را تازه‌سازی کن و با رمز اصلی آن وارد شو.');location.reload()}catch(err){alert('فایل پشتیبان معتبر نیست.')}};
+start();
 </script>
-</body>
-</html>
+</body></html>
